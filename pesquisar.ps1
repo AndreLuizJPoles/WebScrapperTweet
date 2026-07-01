@@ -10,6 +10,7 @@ param(
 
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
+$env:WEBSCRAPPER_ROOT = $PSScriptRoot
 $env:PLAYWRIGHT_BROWSERS_PATH = Join-Path $PSScriptRoot ".playwright-browsers"
 
 $args_list = @($Tema, "--limite", $Limite, "--modo", $Modo)

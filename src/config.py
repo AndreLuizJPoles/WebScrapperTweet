@@ -7,13 +7,31 @@ from dotenv import load_dotenv
 
 
 def _project_root() -> Path:
+    env_root = os.getenv("WEBSCRAPPER_ROOT")
+    if env_root:
+        return Path(env_root).resolve()
+
     if getattr(sys, "frozen", False):
         exe_dir = Path(sys.executable).resolve().parent
-        candidates = [exe_dir, exe_dir.parent, exe_dir.parent.parent]
-        for candidate in candidates:
-            if (candidate / "session").is_dir() or (candidate / ".env").is_file():
+        candidates: list[Path] = []
+        current = exe_dir
+        while True:
+            candidates.append(current)
+            if current.parent == current:
+                break
+            current = current.parent
+
+        # Prefer project root (.env + session), not dist/pesquisar/session vazio
+        for candidate in reversed(candidates):
+            if (candidate / ".env").is_file() and (candidate / "session").is_dir():
                 return candidate
+
+        for candidate in reversed(candidates):
+            if (candidate / "session").is_dir():
+                return candidate
+
         return exe_dir
+
     return Path(__file__).resolve().parent.parent
 
 
