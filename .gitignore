@@ -1,0 +1,10 @@
+.env
+.playwright-browsers/
+session/
+output/
+__pycache__/
+*.pyc
+.venv/
+build/
+dist/
+*.spec.bak
